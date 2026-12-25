@@ -1,0 +1,109 @@
+# Clash Verge（小猫咪）Merge 覆写配置 —— GitHub 托管版
+# 用法：订阅页右键「魔戒.net」订阅 → 编辑覆写（Edit Merge）→ 粘贴本文件全部内容 → 保存 → 重新激活订阅。
+# 这是覆写层，不会覆盖魔戒订阅的节点；订阅更新后覆写自动叠加，规则不丢。
+# 只含策略组和规则，引用电脑订阅里的节点名；不含订阅链接、节点密码/UUID。
+#
+# 重要限制（2026-12-25 实测）：
+# 电脑订阅 41 个节点里没有纯净家宽/双ISP/蓝天云节点（手机小火箭才有），两边订阅内容不一致。
+# 所以电脑上易风控服务没有家宽可选，「🏠 易风控固定」组默认固定美国USLA-A
+# （实测 TCP 63-67ms，最稳的美国普通节点），手动选择、不自动跳变，IP 不乱跳。
+# 这只是普通节点固定出口，风控强度不如手机的纯净家宽；电脑订阅更新出家宽节点后再改这里。
+# 香港HKT-A 实测两次 TCP 超时，已从所有组里剔除。HY2 节点是 UDP，未做 TCP 实测。
+
+prepend-proxy-groups:
+  - name: 🏠 易风控固定
+    type: select
+    proxies:
+      - 美国USLA-A
+      - 日本-优化
+      - 美国LA-优化-GPT
+      - 日本JP-A
+  - name: Muse固定
+    type: select
+    proxies:
+      - 日本-优化2
+  - name: ♻️ 自动选择PC
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - 香港HK-A
+      - 香港WAP-优化
+      - 日本-优化
+      - 新加坡-优化-GPT
+      - 台湾-优化
+      - 美国USLA-A
+  - name: 🚀 节点选择PC
+    type: select
+    proxies:
+      - ♻️ 自动选择PC
+      - 日本JP-HY2
+      - 日本JP-A
+      - 日本-优化
+      - 日本-优化2
+      - 日本-优化3
+      - 新加坡SG-HY2
+      - 新加坡SG-A
+      - 新加坡-优化-GPT
+      - 新加坡-优化2-GPT
+      - 新加坡-优化3
+      - 香港HK-A
+      - 香港HK-HY2
+      - 香港-优化
+      - 香港-优化2
+      - 香港-优化3
+      - 香港WAP-优化
+      - 香港WAP-优化2
+      - 香港WAP-优化3
+      - 韩国KR-HY2
+      - 印度-优化
+      - 台湾-优化
+      - 台湾-优化2-GPT
+      - 台湾-优化3
+      - 美国USLA-A
+      - 美国LA-优化-GPT
+      - 美国LA-优化2-GPT
+      - 美国LA-优化3-GPT
+      - 加拿大-优化
+      - 加拿大-优化2
+      - 加拿大-优化3
+      - 法国FR-A
+      - 德国-优化
+      - 德国-优化2
+      - 英国-优化-GPT
+      - 英国-优化2
+      - 英国-优化3
+      - 越南VN-A
+      - 俄罗斯RU-A
+      - 土耳其TR-A
+      - 尼日利亚NG-A
+      - DIRECT
+
+prepend-rules:
+  # Muse 固定日本-优化2，不随其他节点漂移
+  - DOMAIN-SUFFIX,muse.ai,Muse固定
+  # 易风控服务 → 固定出口（电脑无家宽，见文件头限制说明）
+  - DOMAIN-SUFFIX,meta.ai,🏠 易风控固定
+  - DOMAIN-SUFFIX,facebook.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,instagram.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,threads.net,🏠 易风控固定
+  - DOMAIN-SUFFIX,whatsapp.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,whatsapp.net,🏠 易风控固定
+  - DOMAIN-SUFFIX,openai.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,chatgpt.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,anthropic.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,claude.ai,🏠 易风控固定
+  - DOMAIN-SUFFIX,gemini.google.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,reddit.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,redd.it,🏠 易风控固定
+  - DOMAIN-SUFFIX,redditmedia.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,redditstatic.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,x.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,twitter.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,tiktok.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,paypal.com,🏠 易风控固定
+  # Telegram 域名走自动选择（IP 段规则订阅自带，不重复加）
+  - DOMAIN-SUFFIX,telegram.org,♻️ 自动选择PC
+  - DOMAIN-SUFFIX,t.me,♻️ 自动选择PC
