@@ -21,7 +21,7 @@ prepend-proxy-groups:
   - name: Muse固定
     type: select
     proxies:
-      - 日本-优化2
+      - 日本JP-HY2
   - name: ♻️ 自动选择PC
     type: url-test
     url: https://www.gstatic.com/generate_204
@@ -81,7 +81,7 @@ prepend-proxy-groups:
       - DIRECT
 
 prepend-rules:
-  # Muse 固定日本-优化2，不随其他节点漂移
+  # Muse 固定日本JP-HY2，不随其他节点漂移
   - DOMAIN-SUFFIX,muse.ai,Muse固定
   # 易风控服务 → 固定出口（电脑无家宽，见文件头限制说明）
   - DOMAIN-SUFFIX,meta.ai,🏠 易风控固定
