@@ -281,7 +281,6 @@ proxy-groups:
   - 🇺🇲 美国节点
   - 🇰🇷 韩国节点
   - 🚀 手动切换
-  - DIRECT
 - name: ✈️ Telegram
   type: select
   use:
@@ -289,7 +288,6 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 📲 电报消息
   type: select
   use:
@@ -297,7 +295,6 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 📹 油管视频
   type: select
   use:
@@ -305,7 +302,6 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 🔷 Google Gemini
   type: select
   use:
@@ -313,7 +309,6 @@ proxy-groups:
   proxies:
   - 🏠 纯净家宽
   - 🚀 节点选择
-  - DIRECT
 - name: 🤖 OpenAI
   type: select
   use:
@@ -321,7 +316,6 @@ proxy-groups:
   proxies:
   - 🏠 纯净家宽
   - 🚀 节点选择
-  - DIRECT
   - 🚀 手动切换
   - 🇺🇲 美国节点
   - 🇰🇷 韩国节点
@@ -344,7 +338,6 @@ proxy-groups:
   - 🇺🇲 美国节点
   - 🇰🇷 韩国节点
   - 🚀 手动切换
-  - DIRECT
 - name: 🎥 奈飞视频
   type: select
   use:
@@ -352,7 +345,6 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 📺 巴哈姆特
   type: select
   use:
@@ -361,13 +353,11 @@ proxy-groups:
   - 🇨🇳 台湾节点
   - 🚀 节点选择
   - 🚀 手动切换
-  - DIRECT
 - name: 🎯 全球直连
   type: select
   use:
   - lty
   proxies:
-  - DIRECT
   - 🚀 节点选择
   - ♻️ 自动选择
 - name: 📺 哔哩哔哩
@@ -385,7 +375,6 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 🌍 国外媒体
   type: select
   use:
@@ -393,13 +382,11 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 🌏 国内媒体
   type: select
   use:
   - lty
   proxies:
-  - DIRECT
   - 🇭🇰 香港节点
   - 🇨🇳 台湾节点
   - 🇸🇬 狮城节点
@@ -410,7 +397,6 @@ proxy-groups:
   use:
   - lty
   proxies:
-  - DIRECT
   - 🚀 节点选择
   - 🇺🇲 美国节点
   - 🇭🇰 香港节点
@@ -426,7 +412,6 @@ proxy-groups:
   proxies:
   - 🏠 纯净家宽
   - 🚀 节点选择
-  - DIRECT
   - 🇺🇲 美国节点
   - ♻️ 自动选择
   - 🇯🇵 日本节点
@@ -440,7 +425,6 @@ proxy-groups:
   use:
   - lty
   proxies:
-  - DIRECT
   - 🚀 节点选择
   - 🇺🇲 美国节点
   - 🇭🇰 香港节点
@@ -454,7 +438,6 @@ proxy-groups:
   use:
   - lty
   proxies:
-  - DIRECT
   - 🚀 节点选择
   - 🇺🇲 美国节点
   - 🇭🇰 香港节点
@@ -468,7 +451,6 @@ proxy-groups:
   use:
   - lty
   proxies:
-  - DIRECT
   - 🚀 节点选择
   - 🇺🇲 美国节点
   - 🇭🇰 香港节点
@@ -482,7 +464,6 @@ proxy-groups:
   use:
   - lty
   proxies:
-  - DIRECT
   - 🚀 节点选择
   - 🇺🇲 美国节点
   - 🇭🇰 香港节点
@@ -498,58 +479,49 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 🎶 网易音乐
   type: select
   use:
   - lty
   proxies:
-  - DIRECT
   - 🚀 节点选择
   - ♻️ 自动选择
 - name: 🧩 WeChat
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 - name: 🧩 Wechat
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 - name: 🎯 ChinaDNS
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 - name: 🎯 中国企业 IP
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 - name: 🎯 下载服务
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 - name: 🎯 中国域名
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 - name: 🛑 广告拦截
   type: select
   use:
   - lty
   proxies:
   - REJECT
-  - DIRECT
 - name: 🕊️ X / Twitter
   type: select
   use:
@@ -557,20 +529,17 @@ proxy-groups:
   proxies:
   - 🏠 纯净家宽
   - 🚀 节点选择
-  - DIRECT
 - name: 🍃 应用净化
   type: select
   use:
   - lty
   proxies:
   - REJECT
-  - DIRECT
 - name: 🧩 PotatoChat
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 - name: 🐟 漏网之鱼
   type: select
   use:
@@ -578,13 +547,11 @@ proxy-groups:
   proxies:
   - 🚀 节点选择
   - ♻️ 自动选择
-  - DIRECT
 - name: 🎥 奈飞节点
   type: select
   use:
   - lty
-  proxies:
-  - DIRECT
+  proxies: []
 rules:
 - DOMAIN-SUFFIX,muse.ai,🏠 纯净家宽
 - DOMAIN-SUFFIX,meta.ai,🏠 纯净家宽
