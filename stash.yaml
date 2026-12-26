@@ -11,7 +11,7 @@ dns:
 proxy-providers:
   lty:
     type: http
-    url: "粘贴你的蓝天云Clash订阅链接"
+    url: "https://example.com/lty.yaml"
     interval: 86400
     path: ./providers/lty.yaml
     health-check: {enable: true, url: https://www.gstatic.com/generate_204, interval: 600}
