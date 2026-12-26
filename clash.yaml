@@ -18,6 +18,19 @@ prepend-proxy-groups:
       - 日本-优化
       - 美国LA-优化-GPT
       - 日本JP-A
+  - name: 👥 社交固定
+    type: select
+    proxies:
+      - 美国USLA-A
+      - 日本-优化
+      - 美国LA-优化-GPT
+  - name: ⚡ 普通出口
+    type: select
+    proxies:
+      - 香港HK-A
+      - 香港WAP-优化
+      - 日本-优化
+      - 美国USLA-A
   - name: Muse固定
     type: select
     proxies:
@@ -86,37 +99,37 @@ prepend-rules:
   - DOMAIN,accounts.google.com,🏠 易风控固定
   # 易风控服务 → 固定出口（电脑无家宽，见文件头限制说明）
   - DOMAIN-SUFFIX,meta.ai,🏠 易风控固定
-  - DOMAIN-SUFFIX,facebook.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,instagram.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,threads.net,🏠 易风控固定
-  - DOMAIN-SUFFIX,whatsapp.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,whatsapp.net,🏠 易风控固定
+  - DOMAIN-SUFFIX,facebook.com,👥 社交固定
+  - DOMAIN-SUFFIX,instagram.com,👥 社交固定
+  - DOMAIN-SUFFIX,threads.net,👥 社交固定
+  - DOMAIN-SUFFIX,whatsapp.com,👥 社交固定
+  - DOMAIN-SUFFIX,whatsapp.net,👥 社交固定
   - DOMAIN-SUFFIX,openai.com,🏠 易风控固定
   - DOMAIN-SUFFIX,chatgpt.com,🏠 易风控固定
   - DOMAIN-SUFFIX,anthropic.com,🏠 易风控固定
   - DOMAIN-SUFFIX,claude.ai,🏠 易风控固定
   - DOMAIN-SUFFIX,gemini.google.com,🏠 易风控固定
   - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,reddit.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,redd.it,🏠 易风控固定
-  - DOMAIN-SUFFIX,redditmedia.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,redditstatic.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,x.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,twitter.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,tiktok.com,🏠 易风控固定
+  - DOMAIN-SUFFIX,reddit.com,👥 社交固定
+  - DOMAIN-SUFFIX,redd.it,👥 社交固定
+  - DOMAIN-SUFFIX,redditmedia.com,👥 社交固定
+  - DOMAIN-SUFFIX,redditstatic.com,👥 社交固定
+  - DOMAIN-SUFFIX,x.com,👥 社交固定
+  - DOMAIN-SUFFIX,twitter.com,👥 社交固定
+  - DOMAIN-SUFFIX,tiktok.com,⚡ 普通出口
   - DOMAIN-SUFFIX,paypal.com,🏠 易风控固定
   # Telegram 域名走自动选择（IP 段规则订阅自带，不重复加）
-  - DOMAIN-SUFFIX,telegram.org,♻️ 自动选择PC
-  - DOMAIN-SUFFIX,t.me,♻️ 自动选择PC
+  - DOMAIN-SUFFIX,telegram.org,⚡ 普通出口
+  - DOMAIN-SUFFIX,t.me,⚡ 普通出口
 
   - RULE-SET,ai,🏠 易风控固定
   - RULE-SET,openai,🏠 易风控固定
   - RULE-SET,gemini,🏠 易风控固定
-  - RULE-SET,twitter,🏠 易风控固定
-  - RULE-SET,tiktok,🏠 易风控固定
-  - RULE-SET,youtube,♻️ 自动选择PC
-  - RULE-SET,telegram,♻️ 自动选择PC
-  - RULE-SET,netflix,♻️ 自动选择PC
+  - RULE-SET,twitter,👥 社交固定
+  - RULE-SET,tiktok,⚡ 普通出口
+  - RULE-SET,youtube,⚡ 普通出口
+  - RULE-SET,telegram,⚡ 普通出口
+  - RULE-SET,netflix,⚡ 普通出口
   - RULE-SET,banad,REJECT
   - RULE-SET,wechat,DIRECT
 
