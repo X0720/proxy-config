@@ -273,6 +273,7 @@ proxy-groups:
   use:
   - lty
   proxies:
+  - 🚀 手动切换
   - ♻️ 自动选择
   - 🇭🇰 香港节点
   - 🇨🇳 台湾节点
@@ -280,7 +281,6 @@ proxy-groups:
   - 🇯🇵 日本节点
   - 🇺🇲 美国节点
   - 🇰🇷 韩国节点
-  - 🚀 手动切换
 - name: ✈️ Telegram
   type: select
   use:
@@ -350,14 +350,15 @@ proxy-groups:
   use:
   - lty
   proxies:
-  - 🇨🇳 台湾节点
   - 🚀 节点选择
+  - 🇨🇳 台湾节点
   - 🚀 手动切换
 - name: 🎯 全球直连
   type: select
   use:
   - lty
   proxies:
+  - DIRECT
   - 🚀 节点选择
   - ♻️ 自动选择
 - name: 📺 哔哩哔哩
@@ -365,6 +366,7 @@ proxy-groups:
   use:
   - lty
   proxies:
+  - DIRECT
   - 🎯 全球直连
   - 🇨🇳 台湾节点
   - 🇭🇰 香港节点
@@ -387,6 +389,7 @@ proxy-groups:
   use:
   - lty
   proxies:
+  - DIRECT
   - 🇭🇰 香港节点
   - 🇨🇳 台湾节点
   - 🇸🇬 狮城节点
@@ -484,38 +487,45 @@ proxy-groups:
   use:
   - lty
   proxies:
+  - DIRECT
   - 🚀 节点选择
   - ♻️ 自动选择
 - name: 🧩 WeChat
   type: select
   use:
   - lty
-  proxies: []
+  proxies:
+  - DIRECT
 - name: 🧩 Wechat
   type: select
   use:
   - lty
-  proxies: []
+  proxies:
+  - DIRECT
 - name: 🎯 ChinaDNS
   type: select
   use:
   - lty
-  proxies: []
+  proxies:
+  - DIRECT
 - name: 🎯 中国企业 IP
   type: select
   use:
   - lty
-  proxies: []
+  proxies:
+  - DIRECT
 - name: 🎯 下载服务
   type: select
   use:
   - lty
-  proxies: []
+  proxies:
+  - DIRECT
 - name: 🎯 中国域名
   type: select
   use:
   - lty
-  proxies: []
+  proxies:
+  - DIRECT
 - name: 🛑 广告拦截
   type: select
   use:
@@ -539,7 +549,8 @@ proxy-groups:
   type: select
   use:
   - lty
-  proxies: []
+  proxies:
+  - DIRECT
 - name: 🐟 漏网之鱼
   type: select
   use:
