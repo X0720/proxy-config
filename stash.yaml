@@ -1,20 +1,9 @@
-mixed-port: 7890
-allow-lan: false
 mode: rule
-log-level: info
-ipv6: false
-dns:
-  enable: true
-  enhanced-mode: fake-ip
-  nameserver:
-  - 223.5.5.5
-  - 119.29.29.29
 proxy-providers:
   lty:
     type: http
     url: https://example.com/lty.yaml
     interval: 86400
-    path: ./providers/lty.yaml
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
@@ -25,238 +14,204 @@ rule-providers:
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/LocalAreaNetwork.list
     interval: 86400
-    path: ./rules/rs0.yaml
     format: text
   rs1:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/UnBan.list
     interval: 86400
-    path: ./rules/rs1.yaml
     format: text
   rs2:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/ChinaDomain.list
     interval: 86400
-    path: ./rules/rs2.yaml
     format: text
   rs3:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/BanAD.list
     interval: 86400
-    path: ./rules/rs3.yaml
     format: text
   rs4:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.list
     interval: 86400
-    path: ./rules/rs4.yaml
     format: text
   rs5:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/BanProgramAD.list
     interval: 86400
-    path: ./rules/rs5.yaml
     format: text
   rs6:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/GoogleFCM.list
     interval: 86400
-    path: ./rules/rs6.yaml
     format: text
   rs7:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/GoogleCN.list
     interval: 86400
-    path: ./rules/rs7.yaml
     format: text
   rs8:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/SteamCN.list
     interval: 86400
-    path: ./rules/rs8.yaml
     format: text
   rs9:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Ruleset/AI.list
     interval: 86400
-    path: ./rules/rs9.yaml
     format: text
   rs10:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Bing.list
     interval: 86400
-    path: ./rules/rs10.yaml
     format: text
   rs11:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Microsoft.list
     interval: 86400
-    path: ./rules/rs11.yaml
     format: text
   rs12:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Apple.list
     interval: 86400
-    path: ./rules/rs12.yaml
     format: text
   rs13:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Telegram.list
     interval: 86400
-    path: ./rules/rs13.yaml
     format: text
   rs14:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list
     interval: 86400
-    path: ./rules/rs14.yaml
     format: text
   rs15:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
     interval: 86400
-    path: ./rules/rs15.yaml
     format: text
   rs16:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/NetEaseMusic.list
     interval: 86400
-    path: ./rules/rs16.yaml
     format: text
   rs17:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Epic.list
     interval: 86400
-    path: ./rules/rs17.yaml
     format: text
   rs18:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Origin.list
     interval: 86400
-    path: ./rules/rs18.yaml
     format: text
   rs19:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Sony.list
     interval: 86400
-    path: ./rules/rs19.yaml
     format: text
   rs20:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Steam.list
     interval: 86400
-    path: ./rules/rs20.yaml
     format: text
   rs21:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Nintendo.list
     interval: 86400
-    path: ./rules/rs21.yaml
     format: text
   rs22:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/YouTube.list
     interval: 86400
-    path: ./rules/rs22.yaml
     format: text
   rs23:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Netflix.list
     interval: 86400
-    path: ./rules/rs23.yaml
     format: text
   rs24:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Bahamut.list
     interval: 86400
-    path: ./rules/rs24.yaml
     format: text
   rs25:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/ChinaMedia.list
     interval: 86400
-    path: ./rules/rs25.yaml
     format: text
   rs26:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/BilibiliHMT.list
     interval: 86400
-    path: ./rules/rs26.yaml
     format: text
   rs27:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Bilibili.list
     interval: 86400
-    path: ./rules/rs27.yaml
     format: text
   rs28:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list
     interval: 86400
-    path: ./rules/rs28.yaml
     format: text
   rs29:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/ProxyGFWlist.list
     interval: 86400
-    path: ./rules/rs29.yaml
     format: text
   rs30:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ChinaDNS.list
     interval: 86400
-    path: ./rules/rs30.yaml
     format: text
   rs31:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.list
     interval: 86400
-    path: ./rules/rs31.yaml
     format: text
   rs32:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/ChinaCompanyIp.list
     interval: 86400
-    path: ./rules/rs32.yaml
     format: text
   rs33:
     type: http
     behavior: classical
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PotatoChat/PotatoChat.list
     interval: 86400
-    path: ./rules/rs33.yaml
     format: text
 proxy-groups:
 - name: 🏠 纯净家宽
