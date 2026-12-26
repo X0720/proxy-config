@@ -218,6 +218,56 @@ proxy-groups:
   type: select
   use:
   - lty
+- name: ♻️ 自动选择
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇭🇰 香港节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇨🇳 台湾节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇸🇬 狮城节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇯🇵 日本节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇺🇲 美国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇰🇷 韩国节点
+  type: select
+  use:
+  - lty
+- name: 🚀 手动切换
+  type: select
+  use:
+  - lty
 - name: 🚀 节点选择
   type: select
   use:
@@ -232,17 +282,6 @@ proxy-groups:
   - 🇰🇷 韩国节点
   - 🚀 手动切换
   - DIRECT
-- name: 🚀 手动切换
-  type: select
-  use:
-  - lty
-- name: ♻️ 自动选择
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  use:
-  - lty
 - name: ✈️ Telegram
   type: select
   use:
@@ -323,6 +362,14 @@ proxy-groups:
   - 🚀 节点选择
   - 🚀 手动切换
   - DIRECT
+- name: 🎯 全球直连
+  type: select
+  use:
+  - lty
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
 - name: 📺 哔哩哔哩
   type: select
   use:
@@ -490,14 +537,6 @@ proxy-groups:
   - lty
   proxies:
   - DIRECT
-- name: 🎯 全球直连
-  type: select
-  use:
-  - lty
-  proxies:
-  - DIRECT
-  - 🚀 节点选择
-  - ♻️ 自动选择
 - name: 🎯 中国域名
   type: select
   use:
@@ -540,45 +579,6 @@ proxy-groups:
   - 🚀 节点选择
   - ♻️ 自动选择
   - DIRECT
-- name: 🇭🇰 香港节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  use:
-  - lty
-- name: 🇯🇵 日本节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  use:
-  - lty
-- name: 🇺🇲 美国节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  use:
-  - lty
-- name: 🇨🇳 台湾节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  use:
-  - lty
-- name: 🇸🇬 狮城节点
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 600
-  tolerance: 100
-  use:
-  - lty
-- name: 🇰🇷 韩国节点
-  type: select
-  use:
-  - lty
 - name: 🎥 奈飞节点
   type: select
   use:
