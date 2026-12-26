@@ -83,6 +83,7 @@ prepend-proxy-groups:
 prepend-rules:
   # Muse 固定日本JP-HY2，不随其他节点漂移
   - DOMAIN-SUFFIX,muse.ai,Muse固定
+  - DOMAIN,accounts.google.com,🏠 易风控固定
   # 易风控服务 → 固定出口（电脑无家宽，见文件头限制说明）
   - DOMAIN-SUFFIX,meta.ai,🏠 易风控固定
   - DOMAIN-SUFFIX,facebook.com,🏠 易风控固定
@@ -107,3 +108,27 @@ prepend-rules:
   # Telegram 域名走自动选择（IP 段规则订阅自带，不重复加）
   - DOMAIN-SUFFIX,telegram.org,♻️ 自动选择PC
   - DOMAIN-SUFFIX,t.me,♻️ 自动选择PC
+
+  - RULE-SET,ai,🏠 易风控固定
+  - RULE-SET,openai,🏠 易风控固定
+  - RULE-SET,gemini,🏠 易风控固定
+  - RULE-SET,twitter,🏠 易风控固定
+  - RULE-SET,tiktok,🏠 易风控固定
+  - RULE-SET,youtube,♻️ 自动选择PC
+  - RULE-SET,telegram,♻️ 自动选择PC
+  - RULE-SET,netflix,♻️ 自动选择PC
+  - RULE-SET,banad,REJECT
+  - RULE-SET,wechat,DIRECT
+
+# 塔台规则集整合（2026-12-26）：固定原生=🏠易风控固定（电脑无家宽，固定美国USLA-A）；普通出口=♻️自动选择PC
+rule-providers:
+  ai: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Ruleset/AI.list", path: ./ruleset/ai.list}
+  openai: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list", path: ./ruleset/openai.list}
+  gemini: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list", path: ./ruleset/gemini.list}
+  twitter: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.list", path: ./ruleset/twitter.list}
+  tiktok: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list", path: ./ruleset/tiktok.list}
+  youtube: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/YouTube.list", path: ./ruleset/youtube.list}
+  telegram: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Telegram.list", path: ./ruleset/telegram.list}
+  netflix: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Netflix.list", path: ./ruleset/netflix.list}
+  banad: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/BanAD.list", path: ./ruleset/banad.list}
+  wechat: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.list", path: ./ruleset/wechat.list}
