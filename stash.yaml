@@ -592,6 +592,8 @@ rules:
 - DOMAIN-SUFFIX,paypalobjects.com,🏠 纯净家宽
 - DOMAIN,accounts.google.com,🏠 纯净家宽
 # 银行直连 2026-12-27
+- DOMAIN-KEYWORD,cmb,DIRECT
+- DOMAIN-KEYWORD,bank,DIRECT
 - DOMAIN-SUFFIX,cmbchina.com,DIRECT
 - DOMAIN-SUFFIX,cmbchina.cn,DIRECT
 - DOMAIN-SUFFIX,cmbimg.com,DIRECT
@@ -1106,4 +1108,5 @@ rules:
 - DOMAIN-SUFFIX,smtp,🎯 全球直连
 - DOMAIN-KEYWORD,aria2,🎯 全球直连
 - RULE-SET,rs33,🧩 PotatoChat
+- GEOIP,CN,🎯 全球直连,no-resolve
 - MATCH,🐟 漏网之鱼
