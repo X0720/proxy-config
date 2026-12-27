@@ -591,6 +591,26 @@ rules:
 - DOMAIN-SUFFIX,paypal.com,🏠 纯净家宽
 - DOMAIN-SUFFIX,paypalobjects.com,🏠 纯净家宽
 - DOMAIN,accounts.google.com,🏠 纯净家宽
+# 银行直连 2026-12-27
+- DOMAIN-SUFFIX,cmbchina.com,DIRECT
+- DOMAIN-SUFFIX,cmbchina.cn,DIRECT
+- DOMAIN-SUFFIX,cmbimg.com,DIRECT
+- DOMAIN-SUFFIX,cmbcdn.com,DIRECT
+- DOMAIN-SUFFIX,unionpay.com,DIRECT
+- DOMAIN-SUFFIX,95555.cn,DIRECT
+- DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+- DOMAIN-SUFFIX,ccb.com,DIRECT
+- DOMAIN-SUFFIX,abchina.com,DIRECT
+- DOMAIN-SUFFIX,bankcomm.com,DIRECT
+- DOMAIN-SUFFIX,psbc.com,DIRECT
+- DOMAIN-SUFFIX,boc.cn,DIRECT
+- DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+- DOMAIN-SUFFIX,cib.com.cn,DIRECT
+- DOMAIN-SUFFIX,cebbank.com,DIRECT
+- DOMAIN-SUFFIX,citicbank.com,DIRECT
+- DOMAIN-SUFFIX,hxb.com.cn,DIRECT
+- DOMAIN-SUFFIX,pingan.com,DIRECT
+- DOMAIN-SUFFIX,pingan.com.cn,DIRECT
 # 微信小程序/国内链接直连 2026-12-27
 - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
 - DOMAIN-SUFFIX,servicewechat.com,DIRECT
