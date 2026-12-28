@@ -96,6 +96,8 @@ prepend-proxy-groups:
 prepend-rules:
   # Muse 固定日本JP-HY2，不随其他节点漂移
   - DOMAIN-SUFFIX,muse.ai,Muse固定
+  - DOMAIN-SUFFIX,hermespet.cc,DIRECT
+  - DOMAIN-KEYWORD,mosen,DIRECT
   - DOMAIN,accounts.google.com,🏠 易风控固定
   # 易风控服务 → 固定出口（电脑无家宽，见文件头限制说明）
   - DOMAIN-SUFFIX,meta.ai,🏠 易风控固定
