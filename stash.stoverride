@@ -514,6 +514,8 @@ proxy-groups:
   include-all: true
 rules:
 - DOMAIN-SUFFIX,muse.ai,🏠 纯净家宽
+- DOMAIN-SUFFIX,hermespet.cc,DIRECT
+- DOMAIN-KEYWORD,mosen,DIRECT
 - DOMAIN-SUFFIX,meta.ai,🏠 纯净家宽
 - DOMAIN-SUFFIX,facebook.com,🏠 纯净家宽
 - DOMAIN-SUFFIX,instagram.com,🏠 纯净家宽
