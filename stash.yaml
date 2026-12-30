@@ -616,6 +616,11 @@ rules:
 - DOMAIN-SUFFIX,pingan.com,DIRECT
 - DOMAIN-SUFFIX,pingan.com.cn,DIRECT
 # 微信小程序/国内链接直连 2026-12-27
+- DOMAIN-KEYWORD,weixin,DIRECT
+- DOMAIN-KEYWORD,wechat,DIRECT
+- DOMAIN-KEYWORD,tenpay,DIRECT
+- DOMAIN-SUFFIX,wx.qq.com,DIRECT
+- DOMAIN-SUFFIX,mp.weixin.qq.com,DIRECT
 - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
 - DOMAIN-SUFFIX,servicewechat.com,DIRECT
 - DOMAIN-SUFFIX,wechat.com,DIRECT
