@@ -333,7 +333,6 @@ proxy-groups:
   - DIRECT
   - 🚀 节点选择
   - ♻️ 自动选择
-  include-all: true
 - name: 📺 哔哩哔哩
   type: select
   proxies:
@@ -455,32 +454,26 @@ proxy-groups:
   type: select
   proxies:
   - DIRECT
-  include-all: true
 - name: 🧩 Wechat
   type: select
   proxies:
   - DIRECT
-  include-all: true
 - name: 🎯 ChinaDNS
   type: select
   proxies:
   - DIRECT
-  include-all: true
 - name: 🎯 中国企业 IP
   type: select
   proxies:
   - DIRECT
-  include-all: true
 - name: 🎯 下载服务
   type: select
   proxies:
   - DIRECT
-  include-all: true
 - name: 🎯 中国域名
   type: select
   proxies:
   - DIRECT
-  include-all: true
 - name: 🛑 广告拦截
   type: select
   proxies:
@@ -1069,5 +1062,5 @@ rules:
 - DOMAIN-SUFFIX,smtp,🎯 全球直连
 - DOMAIN-KEYWORD,aria2,🎯 全球直连
 - RULE-SET,rs33,🧩 PotatoChat
-- GEOIP,CN,🎯 全球直连,no-resolve
+- GEOIP,CN,🎯 全球直连
 - MATCH,🐟 漏网之鱼
