@@ -1,149 +1,1132 @@
-# Clash Verge（小猫咪）Merge 覆写配置 —— GitHub 托管版
-# 用法：订阅页右键「魔戒.net」订阅 → 编辑覆写（Edit Merge）→ 粘贴本文件全部内容 → 保存 → 重新激活订阅。
-# 这是覆写层，不会覆盖魔戒订阅的节点；订阅更新后覆写自动叠加，规则不丢。
-# 只含策略组和规则，引用电脑订阅里的节点名；不含订阅链接、节点密码/UUID。
-#
-# 重要限制（2026-12-25 实测）：
-# 电脑订阅 41 个节点里没有纯净家宽/双ISP/蓝天云节点（手机小火箭才有），两边订阅内容不一致。
-# 所以电脑上易风控服务没有家宽可选，「🏠 易风控固定」组默认固定美国USLA-A
-# （实测 TCP 63-67ms，最稳的美国普通节点），手动选择、不自动跳变，IP 不乱跳。
-# 这只是普通节点固定出口，风控强度不如手机的纯净家宽；电脑订阅更新出家宽节点后再改这里。
-# 香港HKT-A 实测两次 TCP 超时，已从所有组里剔除。HY2 节点是 UDP，未做 TCP 实测。
-
-prepend-proxy-groups:
-  - name: 🏠 易风控固定
-    type: select
-    proxies:
-      - 美国USLA-A
-      - 日本-优化
-      - 美国LA-优化-GPT
-      - 日本JP-A
-  - name: 👥 社交固定
-    type: select
-    proxies:
-      - 美国USLA-A
-      - 日本-优化
-      - 美国LA-优化-GPT
-  - name: ⚡ 普通出口
-    type: select
-    proxies:
-      - 香港HK-A
-      - 香港WAP-优化
-      - 日本-优化
-      - 美国USLA-A
-  - name: Muse固定
-    type: select
-    proxies:
-      - 日本JP-HY2
-  - name: ♻️ 自动选择PC
-    type: url-test
-    url: https://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    proxies:
-      - 香港HK-A
-      - 香港WAP-优化
-      - 日本-优化
-      - 新加坡-优化-GPT
-      - 台湾-优化
-      - 美国USLA-A
-  - name: 🚀 节点选择PC
-    type: select
-    proxies:
-      - ♻️ 自动选择PC
-      - 日本JP-HY2
-      - 日本JP-A
-      - 日本-优化
-      - 日本-优化2
-      - 日本-优化3
-      - 新加坡SG-HY2
-      - 新加坡SG-A
-      - 新加坡-优化-GPT
-      - 新加坡-优化2-GPT
-      - 新加坡-优化3
-      - 香港HK-A
-      - 香港HK-HY2
-      - 香港-优化
-      - 香港-优化2
-      - 香港-优化3
-      - 香港WAP-优化
-      - 香港WAP-优化2
-      - 香港WAP-优化3
-      - 韩国KR-HY2
-      - 印度-优化
-      - 台湾-优化
-      - 台湾-优化2-GPT
-      - 台湾-优化3
-      - 美国USLA-A
-      - 美国LA-优化-GPT
-      - 美国LA-优化2-GPT
-      - 美国LA-优化3-GPT
-      - 加拿大-优化
-      - 加拿大-优化2
-      - 加拿大-优化3
-      - 法国FR-A
-      - 德国-优化
-      - 德国-优化2
-      - 英国-优化-GPT
-      - 英国-优化2
-      - 英国-优化3
-      - 越南VN-A
-      - 俄罗斯RU-A
-      - 土耳其TR-A
-      - 尼日利亚NG-A
-      - DIRECT
-
-prepend-rules:
-  # Muse 固定日本JP-HY2，不随其他节点漂移
-  - DOMAIN-SUFFIX,muse.ai,Muse固定
-  - DOMAIN-SUFFIX,hermespet.cc,DIRECT
-  - DOMAIN-KEYWORD,mosen,DIRECT
-  - DOMAIN,accounts.google.com,🏠 易风控固定
-  # 易风控服务 → 固定出口（电脑无家宽，见文件头限制说明）
-  - DOMAIN-SUFFIX,meta.ai,🏠 易风控固定
-  - DOMAIN-SUFFIX,facebook.com,👥 社交固定
-  - DOMAIN-SUFFIX,instagram.com,👥 社交固定
-  - DOMAIN-SUFFIX,threads.net,👥 社交固定
-  - DOMAIN-SUFFIX,whatsapp.com,👥 社交固定
-  - DOMAIN-SUFFIX,whatsapp.net,👥 社交固定
-  - DOMAIN-SUFFIX,openai.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,chatgpt.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,anthropic.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,claude.ai,🏠 易风控固定
-  - DOMAIN-SUFFIX,gemini.google.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🏠 易风控固定
-  - DOMAIN-SUFFIX,reddit.com,👥 社交固定
-  - DOMAIN-SUFFIX,redd.it,👥 社交固定
-  - DOMAIN-SUFFIX,redditmedia.com,👥 社交固定
-  - DOMAIN-SUFFIX,redditstatic.com,👥 社交固定
-  - DOMAIN-SUFFIX,x.com,👥 社交固定
-  - DOMAIN-SUFFIX,twitter.com,👥 社交固定
-  - DOMAIN-SUFFIX,tiktok.com,⚡ 普通出口
-  - DOMAIN-SUFFIX,paypal.com,🏠 易风控固定
-  # Telegram 域名走自动选择（IP 段规则订阅自带，不重复加）
-  - DOMAIN-SUFFIX,telegram.org,⚡ 普通出口
-  - DOMAIN-SUFFIX,t.me,⚡ 普通出口
-
-  - RULE-SET,ai,🏠 易风控固定
-  - RULE-SET,openai,🏠 易风控固定
-  - RULE-SET,gemini,🏠 易风控固定
-  - RULE-SET,twitter,👥 社交固定
-  - RULE-SET,tiktok,⚡ 普通出口
-  - RULE-SET,youtube,⚡ 普通出口
-  - RULE-SET,telegram,⚡ 普通出口
-  - RULE-SET,netflix,⚡ 普通出口
-  - RULE-SET,banad,REJECT
-  - RULE-SET,wechat,DIRECT
-
-# 塔台规则集整合（2026-12-26）：固定原生=🏠易风控固定（电脑无家宽，固定美国USLA-A）；普通出口=♻️自动选择PC
+mode: rule
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - '+.weixin.qq.com'
+  - '+.servicewechat.com'
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  fallback:
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+proxy-providers:
+  lty:
+    type: http
+    url: https://example.com/lty.yaml
+    interval: 86400
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 600
 rule-providers:
-  ai: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Ruleset/AI.list", path: ./ruleset/ai.list}
-  openai: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list", path: ./ruleset/openai.list}
-  gemini: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list", path: ./ruleset/gemini.list}
-  twitter: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.list", path: ./ruleset/twitter.list}
-  tiktok: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list", path: ./ruleset/tiktok.list}
-  youtube: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/YouTube.list", path: ./ruleset/youtube.list}
-  telegram: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Telegram.list", path: ./ruleset/telegram.list}
-  netflix: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Netflix.list", path: ./ruleset/netflix.list}
-  banad: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/BanAD.list", path: ./ruleset/banad.list}
-  wechat: {type: http, behavior: classical, format: text, interval: 86400, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.list", path: ./ruleset/wechat.list}
+  rs0:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/LocalAreaNetwork.list
+    interval: 86400
+    format: text
+  rs1:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/UnBan.list
+    interval: 86400
+    format: text
+  rs2:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/ChinaDomain.list
+    interval: 86400
+    format: text
+  rs3:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/BanAD.list
+    interval: 86400
+    format: text
+  rs4:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.list
+    interval: 86400
+    format: text
+  rs5:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/BanProgramAD.list
+    interval: 86400
+    format: text
+  rs6:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/GoogleFCM.list
+    interval: 86400
+    format: text
+  rs7:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/GoogleCN.list
+    interval: 86400
+    format: text
+  rs8:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/SteamCN.list
+    interval: 86400
+    format: text
+  rs9:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Ruleset/AI.list
+    interval: 86400
+    format: text
+  rs10:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Bing.list
+    interval: 86400
+    format: text
+  rs11:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Microsoft.list
+    interval: 86400
+    format: text
+  rs12:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Apple.list
+    interval: 86400
+    format: text
+  rs13:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/Telegram.list
+    interval: 86400
+    format: text
+  rs14:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list
+    interval: 86400
+    format: text
+  rs15:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
+    interval: 86400
+    format: text
+  rs16:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/NetEaseMusic.list
+    interval: 86400
+    format: text
+  rs17:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Epic.list
+    interval: 86400
+    format: text
+  rs18:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Origin.list
+    interval: 86400
+    format: text
+  rs19:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Sony.list
+    interval: 86400
+    format: text
+  rs20:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Steam.list
+    interval: 86400
+    format: text
+  rs21:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Nintendo.list
+    interval: 86400
+    format: text
+  rs22:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/YouTube.list
+    interval: 86400
+    format: text
+  rs23:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Netflix.list
+    interval: 86400
+    format: text
+  rs24:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Bahamut.list
+    interval: 86400
+    format: text
+  rs25:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/ChinaMedia.list
+    interval: 86400
+    format: text
+  rs26:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/BilibiliHMT.list
+    interval: 86400
+    format: text
+  rs27:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/Ruleset/Bilibili.list
+    interval: 86400
+    format: text
+  rs28:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/TikTok.list
+    interval: 86400
+    format: text
+  rs29:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/a77a123f5df30a7503605c24a78d63a5be35eae3/Clash/ProxyGFWlist.list
+    interval: 86400
+    format: text
+  rs30:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/ChinaDNS.list
+    interval: 86400
+    format: text
+  rs31:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.list
+    interval: 86400
+    format: text
+  rs32:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/06ff293e02565adceef9aa92321efa2603f68f32/Clash/ChinaCompanyIp.list
+    interval: 86400
+    format: text
+  rs33:
+    type: http
+    behavior: classical
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PotatoChat/PotatoChat.list
+    interval: 86400
+    format: text
+proxy-groups:
+- name: 🏠 纯净家宽
+  type: select
+  use:
+  - lty
+- name: ♻️ 自动选择
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇭🇰 香港节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇨🇳 台湾节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇸🇬 狮城节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇯🇵 日本节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇺🇲 美国节点
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 600
+  tolerance: 100
+  use:
+  - lty
+- name: 🇰🇷 韩国节点
+  type: select
+  use:
+  - lty
+- name: 🚀 手动切换
+  type: select
+  use:
+  - lty
+- name: 🚀 节点选择
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 手动切换
+  - ♻️ 自动选择
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 狮城节点
+  - 🇯🇵 日本节点
+  - 🇺🇲 美国节点
+  - 🇰🇷 韩国节点
+- name: ✈️ Telegram
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 📲 电报消息
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 📹 油管视频
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🔷 Google Gemini
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🏠 纯净家宽
+  - 🚀 节点选择
+- name: 🤖 OpenAI
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🏠 纯净家宽
+  - 🚀 节点选择
+  - 🚀 手动切换
+  - 🇺🇲 美国节点
+  - 🇰🇷 韩国节点
+  - 🇭🇰 香港节点
+  - 🇯🇵 日本节点
+  - 🇸🇬 狮城节点
+  - 🇨🇳 台湾节点
+- name: 💬 Ai平台
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🏠 纯净家宽
+  - 🚀 节点选择
+  - ♻️ 自动选择
+  - 🇸🇬 狮城节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇺🇲 美国节点
+  - 🇰🇷 韩国节点
+  - 🚀 手动切换
+- name: 🎥 奈飞视频
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 📺 巴哈姆特
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - 🇨🇳 台湾节点
+  - 🚀 手动切换
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 📺 哔哩哔哩
+  type: select
+  use:
+  - lty
+  proxies:
+  - DIRECT
+  - 🎯 全球直连
+  - 🇨🇳 台湾节点
+  - 🇭🇰 香港节点
+- name: 🎵 TikTok
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🌍 国外媒体
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🌏 国内媒体
+  type: select
+  use:
+  - lty
+  proxies:
+  - DIRECT
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 狮城节点
+  - 🇯🇵 日本节点
+  - 🚀 手动切换
+- name: 📢 谷歌FCM
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - 🇺🇲 美国节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 狮城节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🚀 手动切换
+- name: 🔷 AI 服务
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🏠 纯净家宽
+  - 🚀 节点选择
+  - 🇺🇲 美国节点
+  - ♻️ 自动选择
+  - 🇯🇵 日本节点
+  - 🇨🇳 台湾节点
+  - 🇰🇷 韩国节点
+  - 🇭🇰 香港节点
+  - 🇸🇬 狮城节点
+  - 🚀 手动切换
+- name: Ⓜ️ 微软Bing
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - 🇺🇲 美国节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 狮城节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🚀 手动切换
+- name: Ⓜ️ 微软云盘
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - 🇺🇲 美国节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 狮城节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🚀 手动切换
+- name: Ⓜ️ 微软服务
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - 🇺🇲 美国节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 狮城节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🚀 手动切换
+- name: 🍎 苹果服务
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - 🇺🇲 美国节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇸🇬 狮城节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🚀 手动切换
+- name: 🎮 游戏平台
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🎶 网易音乐
+  type: select
+  use:
+  - lty
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🧩 WeChat
+  type: select
+  proxies:
+  - DIRECT
+- name: 🧩 Wechat
+  type: select
+  proxies:
+  - DIRECT
+- name: 🎯 ChinaDNS
+  type: select
+  proxies:
+  - DIRECT
+- name: 🎯 中国企业 IP
+  type: select
+  proxies:
+  - DIRECT
+- name: 🎯 下载服务
+  type: select
+  proxies:
+  - DIRECT
+- name: 🎯 中国域名
+  type: select
+  proxies:
+  - DIRECT
+- name: 🛑 广告拦截
+  type: select
+  use:
+  - lty
+  proxies:
+  - REJECT
+- name: 🕊️ X / Twitter
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🏠 纯净家宽
+  - 🚀 节点选择
+- name: 🍃 应用净化
+  type: select
+  use:
+  - lty
+  proxies:
+  - REJECT
+- name: 🧩 PotatoChat
+  type: select
+  use:
+  - lty
+  proxies:
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  use:
+  - lty
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🎥 奈飞节点
+  type: select
+  use:
+  - lty
+  proxies: []
+rules:
+- DOMAIN-SUFFIX,muse.ai,🏠 纯净家宽
+- DOMAIN-SUFFIX,hermespet.cc,DIRECT
+- DOMAIN-KEYWORD,mosen,DIRECT
+- DOMAIN-SUFFIX,meta.ai,🏠 纯净家宽
+- DOMAIN-SUFFIX,facebook.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,instagram.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,threads.net,🏠 纯净家宽
+- DOMAIN-SUFFIX,whatsapp.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,whatsapp.net,🏠 纯净家宽
+- DOMAIN-SUFFIX,openai.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,chatgpt.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,oaistatic.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,anthropic.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,claude.ai,🏠 纯净家宽
+- DOMAIN-SUFFIX,claude.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,gemini.google.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,aistudio.google.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,reddit.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,redd.it,🏠 纯净家宽
+- DOMAIN-SUFFIX,redditmedia.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,redditstatic.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,x.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,twitter.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,twimg.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,tiktok.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokcdn.com,🎵 TikTok
+- DOMAIN-SUFFIX,paypal.com,🏠 纯净家宽
+- DOMAIN-SUFFIX,paypalobjects.com,🏠 纯净家宽
+- DOMAIN,accounts.google.com,🏠 纯净家宽
+# 银行直连 2026-12-27
+- DOMAIN-KEYWORD,cmb,DIRECT
+- DOMAIN-KEYWORD,bank,DIRECT
+- DOMAIN-SUFFIX,cmbchina.com,DIRECT
+- DOMAIN-SUFFIX,cmbchina.cn,DIRECT
+- DOMAIN-SUFFIX,cmbimg.com,DIRECT
+- DOMAIN-SUFFIX,cmbcdn.com,DIRECT
+- DOMAIN-SUFFIX,unionpay.com,DIRECT
+- DOMAIN-SUFFIX,95555.cn,DIRECT
+- DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+- DOMAIN-SUFFIX,ccb.com,DIRECT
+- DOMAIN-SUFFIX,abchina.com,DIRECT
+- DOMAIN-SUFFIX,bankcomm.com,DIRECT
+- DOMAIN-SUFFIX,psbc.com,DIRECT
+- DOMAIN-SUFFIX,boc.cn,DIRECT
+- DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+- DOMAIN-SUFFIX,cib.com.cn,DIRECT
+- DOMAIN-SUFFIX,cebbank.com,DIRECT
+- DOMAIN-SUFFIX,citicbank.com,DIRECT
+- DOMAIN-SUFFIX,hxb.com.cn,DIRECT
+- DOMAIN-SUFFIX,pingan.com,DIRECT
+- DOMAIN-SUFFIX,pingan.com.cn,DIRECT
+# 微信小程序/国内链接直连 2026-12-27
+- DOMAIN-SUFFIX,ddys.app,DIRECT
+- DOMAIN-KEYWORD,alipay,DIRECT
+- DOMAIN-KEYWORD,cmbchina,DIRECT
+- DOMAIN-SUFFIX,res.wx.qq.com,DIRECT
+- DOMAIN-SUFFIX,pay.weixin.qq.com,DIRECT
+- DOMAIN-KEYWORD,weixin,DIRECT
+- DOMAIN-KEYWORD,wechat,DIRECT
+- DOMAIN-KEYWORD,tenpay,DIRECT
+- DOMAIN-SUFFIX,wx.qq.com,DIRECT
+- DOMAIN-SUFFIX,mp.weixin.qq.com,DIRECT
+- DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+- DOMAIN-SUFFIX,servicewechat.com,DIRECT
+- DOMAIN-SUFFIX,wechat.com,DIRECT
+- DOMAIN-SUFFIX,weixin.com,DIRECT
+- DOMAIN-SUFFIX,qq.com,DIRECT
+- DOMAIN-SUFFIX,qlogo.cn,DIRECT
+- DOMAIN-SUFFIX,qpic.cn,DIRECT
+- DOMAIN-SUFFIX,gtimg.cn,DIRECT
+- DOMAIN-SUFFIX,gtimg.com,DIRECT
+- DOMAIN-SUFFIX,myqcloud.com,DIRECT
+- DOMAIN-SUFFIX,tencent.com,DIRECT
+- DOMAIN-SUFFIX,tencentcloud.com,DIRECT
+- DOMAIN-SUFFIX,tenpay.com,DIRECT
+- DOMAIN-SUFFIX,baidu.com,DIRECT
+- DOMAIN-SUFFIX,bdstatic.com,DIRECT
+- DOMAIN-SUFFIX,alipay.com,DIRECT
+- DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+- DOMAIN-SUFFIX,taobao.com,DIRECT
+- DOMAIN-SUFFIX,tmall.com,DIRECT
+- DOMAIN-SUFFIX,alicdn.com,DIRECT
+- DOMAIN-SUFFIX,jd.com,DIRECT
+- DOMAIN-SUFFIX,360buyimg.com,DIRECT
+- DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+- DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+- DOMAIN-SUFFIX,meituan.com,DIRECT
+- DOMAIN-SUFFIX,dianping.com,DIRECT
+- DOMAIN-SUFFIX,douyin.com,DIRECT
+- DOMAIN-SUFFIX,bytedance.com,DIRECT
+- DOMAIN-SUFFIX,toutiao.com,DIRECT
+- DOMAIN-SUFFIX,bilibili.com,DIRECT
+- DOMAIN-SUFFIX,hdslb.com,DIRECT
+- DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+- DOMAIN-SUFFIX,xhscdn.com,DIRECT
+- DOMAIN-SUFFIX,zhihu.com,DIRECT
+- DOMAIN-SUFFIX,weibo.com,DIRECT
+- DOMAIN-SUFFIX,sinaimg.cn,DIRECT
+- DOMAIN-SUFFIX,netease.com,DIRECT
+- DOMAIN-SUFFIX,163.com,DIRECT
+- DOMAIN-SUFFIX,126.com,DIRECT
+- DOMAIN-SUFFIX,amap.com,DIRECT
+- DOMAIN-SUFFIX,kuaishou.com,DIRECT
+- DOMAIN-SUFFIX,cn,DIRECT
+- RULE-SET,rs0,🎯 全球直连
+- RULE-SET,rs1,🎯 全球直连
+- RULE-SET,rs2,🎯 中国域名
+- RULE-SET,rs3,🛑 广告拦截
+- RULE-SET,rs4,🕊️ X / Twitter
+- RULE-SET,rs5,🍃 应用净化
+- RULE-SET,rs6,📢 谷歌FCM
+- RULE-SET,rs7,🎯 全球直连
+- RULE-SET,rs8,🎯 全球直连
+- RULE-SET,rs9,🔷 AI 服务
+- RULE-SET,rs10,Ⓜ️ 微软Bing
+- DOMAIN-KEYWORD,1drv,Ⓜ️ 微软云盘
+- DOMAIN-KEYWORD,onedrive,Ⓜ️ 微软云盘
+- DOMAIN-KEYWORD,skydrive,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,livefilestore.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,oneclient.sfx.ms,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,onedrive.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,onedrive.live.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,photos.live.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,sharepoint.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,sharepointonline.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,skydrive.wns.windows.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,spoprod-a.akamaihd.net,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,storage.live.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,storage.msn.com,Ⓜ️ 微软云盘
+- DOMAIN-SUFFIX,microsoftpersonalcontent.com,Ⓜ️ 微软云盘
+- RULE-SET,rs11,Ⓜ️ 微软服务
+- RULE-SET,rs12,🍎 苹果服务
+- RULE-SET,rs13,✈️ Telegram
+- RULE-SET,rs14,🔷 Google Gemini
+- RULE-SET,rs15,🤖 OpenAI
+- RULE-SET,rs16,🎶 网易音乐
+- RULE-SET,rs17,🎮 游戏平台
+- RULE-SET,rs18,🎮 游戏平台
+- RULE-SET,rs19,🎮 游戏平台
+- RULE-SET,rs20,🎮 游戏平台
+- RULE-SET,rs21,🎮 游戏平台
+- RULE-SET,rs22,📹 油管视频
+- RULE-SET,rs23,🎥 奈飞视频
+- RULE-SET,rs24,📺 巴哈姆特
+- RULE-SET,rs25,🌏 国内媒体
+- RULE-SET,rs26,📺 哔哩哔哩
+- RULE-SET,rs27,📺 哔哩哔哩
+- DOMAIN,lf16-effectcdn.byteeffecttos-g.com,🎵 TikTok
+- DOMAIN,lf16-pkgcdn.pitaya-clientai.com,🎵 TikTok
+- DOMAIN,p16-tiktokcdn-com.akamaized.net,🎵 TikTok
+- DOMAIN,trae-api-sg.mchost.guru,🎵 TikTok
+- DOMAIN-SUFFIX,bytedapm.com,🎵 TikTok
+- DOMAIN-SUFFIX,bytegecko-i18n.com,🎵 TikTok
+- DOMAIN-SUFFIX,byteintlapi.com,🎵 TikTok
+- DOMAIN-SUFFIX,byteoversea.com,🎵 TikTok
+- DOMAIN-SUFFIX,capcut.com,🎵 TikTok
+- DOMAIN-SUFFIX,ibytedtos.com,🎵 TikTok
+- DOMAIN-SUFFIX,ibyteimg.com,🎵 TikTok
+- DOMAIN-SUFFIX,ipstatp.com,🎵 TikTok
+- DOMAIN-SUFFIX,isnssdk.com,🎵 TikTok
+- DOMAIN-SUFFIX,marscode.com,🎵 TikTok
+- DOMAIN-SUFFIX,muscdn.com,🎵 TikTok
+- DOMAIN-SUFFIX,musical.ly,🎵 TikTok
+- DOMAIN-SUFFIX,sgpstatp.com,🎵 TikTok
+- DOMAIN-SUFFIX,snssdk.com,🎵 TikTok
+- DOMAIN-SUFFIX,tik-tokapi.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktok.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokcdn-us.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokcdn.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokd.net,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokd.org,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokmusic.app,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokv.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokv.us,🎵 TikTok
+- DOMAIN-SUFFIX,trae.ai,🎵 TikTok
+- DOMAIN-SUFFIX,ttwebview.com,🎵 TikTok
+- DOMAIN-KEYWORD,musical.ly,🎵 TikTok
+- DOMAIN-KEYWORD,tiktok,🎵 TikTok
+- RULE-SET,rs28,🎵 TikTok
+- DOMAIN-SUFFIX,edgedatg.com,🌍 国外媒体
+- DOMAIN-SUFFIX,go.com,🌍 国外媒体
+- DOMAIN-KEYWORD,anthropic,🌍 国外媒体
+- DOMAIN-KEYWORD,claude,🌍 国外媒体
+- DOMAIN-KEYWORD,openai,🌍 国外媒体
+- DOMAIN,ai.google.dev,🌍 国外媒体
+- DOMAIN,aistudio.google.com,🌍 国外媒体
+- DOMAIN,api.githubcopilot.com,🌍 国外媒体
+- DOMAIN,api.groq.com,🌍 国外媒体
+- DOMAIN,api.together.xyz,🌍 国外媒体
+- DOMAIN,bard.google.com,🌍 国外媒体
+- DOMAIN,console.groq.com,🌍 国外媒体
+- DOMAIN,copilot-proxy.githubusercontent.com,🌍 国外媒体
+- DOMAIN,gemini.google.com,🌍 国外媒体
+- DOMAIN,generativelanguage.googleapis.com,🌍 国外媒体
+- DOMAIN,notebooklm.google.com,🌍 国外媒体
+- DOMAIN,sydney.bing.com,🌍 国外媒体
+- DOMAIN-SUFFIX,ai.azure.com,🌍 国外媒体
+- DOMAIN-SUFFIX,anthropic.com,🌍 国外媒体
+- DOMAIN-SUFFIX,auth0.com,🌍 国外媒体
+- DOMAIN-SUFFIX,bard.google.com,🌍 国外媒体
+- DOMAIN-SUFFIX,chatgpt.com,🌍 国外媒体
+- DOMAIN-SUFFIX,claude.ai,🌍 国外媒体
+- DOMAIN-SUFFIX,claude.com,🌍 国外媒体
+- DOMAIN-SUFFIX,claudeusercontent.com,🌍 国外媒体
+- DOMAIN-SUFFIX,client-api.arkoselabs.com,🌍 国外媒体
+- DOMAIN-SUFFIX,copilot.cloud.microsoft,🌍 国外媒体
+- DOMAIN-SUFFIX,copilot.microsoft.com,🌍 国外媒体
+- DOMAIN-SUFFIX,cursor.com,🌍 国外媒体
+- DOMAIN-SUFFIX,cursor.sh,🌍 国外媒体
+- DOMAIN-SUFFIX,events.statsigapi.net,🌍 国外媒体
+- DOMAIN-SUFFIX,featuregates.org,🌍 国外媒体
+- DOMAIN-SUFFIX,gemini.google.com,🌍 国外媒体
+- DOMAIN-SUFFIX,grazie.ai,🌍 国外媒体
+- DOMAIN-SUFFIX,grazie.aws.intellij.net,🌍 国外媒体
+- DOMAIN-SUFFIX,identrust.com,🌍 国外媒体
+- DOMAIN-SUFFIX,intercom.io,🌍 国外媒体
+- DOMAIN-SUFFIX,intercomcdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,jetbrains.ai,🌍 国外媒体
+- DOMAIN-SUFFIX,makersuite.google.com,🌍 国外媒体
+- DOMAIN-SUFFIX,meta.ai,🌍 国外媒体
+- DOMAIN-SUFFIX,mistral.ai,🌍 国外媒体
+- DOMAIN-SUFFIX,oaistatic.com,🌍 国外媒体
+- DOMAIN-SUFFIX,oaiusercontent.com,🌍 国外媒体
+- DOMAIN-SUFFIX,openai.com,🌍 国外媒体
+- DOMAIN-SUFFIX,openaiapi-site.azureedge.net,🌍 国外媒体
+- DOMAIN-SUFFIX,perplexity.ai,🌍 国外媒体
+- DOMAIN-SUFFIX,sora.com,🌍 国外媒体
+- DOMAIN-SUFFIX,x.ai,🇺🇲 美国节点
+- DOMAIN-KEYWORD,abematv.akamaized.net,🌍 国外媒体
+- DOMAIN-SUFFIX,abema.io,🌍 国外媒体
+- DOMAIN-SUFFIX,abema.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,ameba.jp,🌍 国外媒体
+- DOMAIN-SUFFIX,hayabusa.io,🌍 国外媒体
+- DOMAIN-SUFFIX,c4assets.com,🌍 国外媒体
+- DOMAIN-SUFFIX,channel4.com,🌍 国外媒体
+- DOMAIN-KEYWORD,avoddashs,🌍 国外媒体
+- DOMAIN,atv-ps.amazon.com,🌍 国外媒体
+- DOMAIN,avodmp4s3ww-a.akamaihd.net,🌍 国外媒体
+- DOMAIN,d1v5ir2lpwr8os.cloudfront.net,🌍 国外媒体
+- DOMAIN,d1xfray82862hr.cloudfront.net,🌍 国外媒体
+- DOMAIN,d22qjgkvxw22r6.cloudfront.net,🌍 国外媒体
+- DOMAIN,d25xi40x97liuc.cloudfront.net,🌍 国外媒体
+- DOMAIN,d27xxe7juh1us6.cloudfront.net,🌍 国外媒体
+- DOMAIN,d3196yreox78o9.cloudfront.net,🌍 国外媒体
+- DOMAIN,dmqdd6hw24ucf.cloudfront.net,🌍 国外媒体
+- DOMAIN,ktpx.amazon.com,🌍 国外媒体
+- DOMAIN-SUFFIX,aboutamazon.com,🌍 国外媒体
+- DOMAIN-SUFFIX,aiv-cdn.net,🌍 国外媒体
+- DOMAIN-SUFFIX,aiv-delivery.net,🌍 国外媒体
+- DOMAIN-SUFFIX,amazon.jobs,🌍 国外媒体
+- DOMAIN-SUFFIX,amazontools.com,🌍 国外媒体
+- DOMAIN-SUFFIX,amazontours.com,🌍 国外媒体
+- DOMAIN-SUFFIX,amazonuniversity.jobs,🌍 国外媒体
+- DOMAIN-SUFFIX,amazonvideo.com,🌍 国外媒体
+- DOMAIN-SUFFIX,media-amazon.com,🌍 国外媒体
+- DOMAIN-SUFFIX,pv-cdn.net,🌍 国外媒体
+- DOMAIN-SUFFIX,seattlespheres.com,🌍 国外媒体
+- DOMAIN,gspe1-ssl.ls.apple.com,🌍 国外媒体
+- DOMAIN,np-edge.itunes.apple.com,🌍 国外媒体
+- DOMAIN,play-edge.itunes.apple.com,🌍 国外媒体
+- DOMAIN-SUFFIX,tv.apple.com,🌍 国外媒体
+- DOMAIN-KEYWORD,bbcfmt,🌍 国外媒体
+- DOMAIN-KEYWORD,uk-live,🌍 国外媒体
+- DOMAIN,aod-dash-uk-live.akamaized.net,🌍 国外媒体
+- DOMAIN,aod-hls-uk-live.akamaized.net,🌍 国外媒体
+- DOMAIN,vod-dash-uk-live.akamaized.net,🌍 国外媒体
+- DOMAIN,vod-thumb-uk-live.akamaized.net,🌍 国外媒体
+- DOMAIN-SUFFIX,bbc.co,🌍 国外媒体
+- DOMAIN-SUFFIX,bbc.co.uk,🌍 国外媒体
+- DOMAIN-SUFFIX,bbc.com,🌍 国外媒体
+- DOMAIN-SUFFIX,bbc.net.uk,🌍 国外媒体
+- DOMAIN-SUFFIX,bbcfmt.hs.llnwd.net,🌍 国外媒体
+- DOMAIN-SUFFIX,bbci.co,🌍 国外媒体
+- DOMAIN-SUFFIX,bbci.co.uk,🌍 国外媒体
+- DOMAIN-SUFFIX,bidi.net.uk,🌍 国外媒体
+- DOMAIN,bahamut.akamaized.net,🌍 国外媒体
+- DOMAIN,gamer-cds.cdn.hinet.net,🌍 国外媒体
+- DOMAIN,gamer2-cds.cdn.hinet.net,🌍 国外媒体
+- DOMAIN-SUFFIX,bahamut.com.tw,🌍 国外媒体
+- DOMAIN-SUFFIX,gamer.com.tw,🌍 国外媒体
+- DOMAIN-KEYWORD,voddazn,🌍 国外媒体
+- DOMAIN,d151l6v8er5bdm.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,d151l6v8er5bdm.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,d1sgwhnao7452x.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,dazn-api.com,🌍 国外媒体
+- DOMAIN-SUFFIX,dazn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,dazndn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,dcblivedazn.akamaized.net,🌍 国外媒体
+- DOMAIN-SUFFIX,indazn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,indaznlab.com,🌍 国外媒体
+- DOMAIN-SUFFIX,sentry.io,🌍 国外媒体
+- DOMAIN-SUFFIX,deezer.com,🌍 国外媒体
+- DOMAIN-SUFFIX,dzcdn.net,🌍 国外媒体
+- DOMAIN-SUFFIX,disco-api.com,🌍 国外媒体
+- DOMAIN-SUFFIX,discovery.com,🌍 国外媒体
+- DOMAIN-SUFFIX,uplynk.com,🌍 国外媒体
+- DOMAIN,cdn.registerdisney.go.com,🌍 国外媒体
+- DOMAIN-SUFFIX,adobedtm.com,🌍 国外媒体
+- DOMAIN-SUFFIX,bam.nr-data.net,🌍 国外媒体
+- DOMAIN-SUFFIX,bamgrid.com,🌍 国外媒体
+- DOMAIN-SUFFIX,braze.com,🌍 国外媒体
+- DOMAIN-SUFFIX,cdn.optimizely.com,🌍 国外媒体
+- DOMAIN-SUFFIX,cdn.registerdisney.go.com,🌍 国外媒体
+- DOMAIN-SUFFIX,cws.conviva.com,🌍 国外媒体
+- DOMAIN-SUFFIX,d9.flashtalking.com,🌍 国外媒体
+- DOMAIN-SUFFIX,disney-plus.net,🌍 国外媒体
+- DOMAIN-SUFFIX,disney-portal.my.onetrust.com,🌍 国外媒体
+- DOMAIN-SUFFIX,disney.demdex.net,🌍 国外媒体
+- DOMAIN-SUFFIX,disney.my.sentry.io,🌍 国外媒体
+- DOMAIN-SUFFIX,disneyplus.bn5x.net,🌍 国外媒体
+- DOMAIN-SUFFIX,disneyplus.com,🌍 国外媒体
+- DOMAIN-SUFFIX,disneyplus.com.ssl.sc.omtrdc.net,🌍 国外媒体
+- DOMAIN-SUFFIX,disneystreaming.com,🌍 国外媒体
+- DOMAIN-SUFFIX,dssott.com,🌍 国外媒体
+- DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com,🌍 国外媒体
+- DOMAIN-SUFFIX,js-agent.newrelic.com,🌍 国外媒体
+- DOMAIN,bcbolt446c5271-a.akamaihd.net,🌍 国外媒体
+- DOMAIN,content.jwplatform.com,🌍 国外媒体
+- DOMAIN,edge.api.brightcove.com,🌍 国外媒体
+- DOMAIN,videos-f.jwpsrv.com,🌍 国外媒体
+- DOMAIN-SUFFIX,encoretvb.com,🌍 国外媒体
+- DOMAIN-SUFFIX,fox.com,🌍 国外媒体
+- DOMAIN-SUFFIX,foxdcg.com,🌍 国外媒体
+- DOMAIN-SUFFIX,uplynk.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hbo.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hbogo.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hbomax.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hbomaxcdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hbonow.com,🌍 国外媒体
+- DOMAIN-KEYWORD,hbogoasia,🌍 国外媒体
+- DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com,🌍 国外媒体
+- DOMAIN,bcbolthboa-a.akamaihd.net,🌍 国外媒体
+- DOMAIN,cf-images.ap-southeast-1.prod.boltdns.net,🌍 国外媒体
+- DOMAIN,dai3fd1oh325y.cloudfront.net,🌍 国外媒体
+- DOMAIN,hboasia1-i.akamaihd.net,🌍 国外媒体
+- DOMAIN,hboasia2-i.akamaihd.net,🌍 国外媒体
+- DOMAIN,hboasia3-i.akamaihd.net,🌍 国外媒体
+- DOMAIN,hboasia4-i.akamaihd.net,🌍 国外媒体
+- DOMAIN,hboasia5-i.akamaihd.net,🌍 国外媒体
+- DOMAIN,hboasialive.akamaized.net,🌍 国外媒体
+- DOMAIN,hbogoprod-vod.akamaized.net,🌍 国外媒体
+- DOMAIN,hbolb.onwardsmg.com,🌍 国外媒体
+- DOMAIN,hbounify-prod.evergent.com,🌍 国外媒体
+- DOMAIN,players.brightcove.net,🌍 国外媒体
+- DOMAIN,s3-ap-southeast-1.amazonaws.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hboasia.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hbogoasia.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hbogoasia.hk,🌍 国外媒体
+- DOMAIN-SUFFIX,5itv.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,ocnttv.com,🌍 国外媒体
+- DOMAIN-SUFFIX,cws-hulu.conviva.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hulu.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hulu.hb.omtrdc.net,🌍 国外媒体
+- DOMAIN-SUFFIX,hulu.sc.omtrdc.net,🌍 国外媒体
+- DOMAIN-SUFFIX,huluad.com,🌍 国外媒体
+- DOMAIN-SUFFIX,huluim.com,🌍 国外媒体
+- DOMAIN-SUFFIX,hulustream.com,🌍 国外媒体
+- DOMAIN-SUFFIX,happyon.jp,🌍 国外媒体
+- DOMAIN-SUFFIX,hjholdings.jp,🌍 国外媒体
+- DOMAIN-SUFFIX,hulu.jp,🌍 国外媒体
+- DOMAIN-SUFFIX,prod.hjholdings.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,streaks.jp,🌍 国外媒体
+- DOMAIN-SUFFIX,yb.uncn.jp,🌍 国外媒体
+- DOMAIN,itvpnpmobile-a.akamaihd.net,🌍 国外媒体
+- DOMAIN-SUFFIX,itv.com,🌍 国外媒体
+- DOMAIN-SUFFIX,itvstatic.com,🌍 国外媒体
+- DOMAIN-SUFFIX,iwara.tv,🌍 国外媒体
+- DOMAIN-KEYWORD,jooxweb-api,🌍 国外媒体
+- DOMAIN-SUFFIX,joox.com,🌍 国外媒体
+- DOMAIN-KEYWORD,japonx,🌍 国外媒体
+- DOMAIN-KEYWORD,japronx,🌍 国外媒体
+- DOMAIN-SUFFIX,japonx.com,🌍 国外媒体
+- DOMAIN-SUFFIX,japonx.net,🌍 国外媒体
+- DOMAIN-SUFFIX,japonx.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,japonx.vip,🌍 国外媒体
+- DOMAIN-SUFFIX,japronx.com,🌍 国外媒体
+- DOMAIN-SUFFIX,japronx.net,🌍 国外媒体
+- DOMAIN-SUFFIX,japronx.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,japronx.vip,🌍 国外媒体
+- DOMAIN-SUFFIX,kfs.io,🌍 国外媒体
+- DOMAIN-SUFFIX,kkbox.com,🌍 国外媒体
+- DOMAIN-SUFFIX,kkbox.com.tw,🌍 国外媒体
+- DOMAIN,kktv-theater.kk.stream,🌍 国外媒体
+- DOMAIN,theater-kktv.cdn.hinet.net,🌍 国外媒体
+- DOMAIN-SUFFIX,kktv.com.tw,🌍 国外媒体
+- DOMAIN-SUFFIX,kktv.me,🌍 国外媒体
+- DOMAIN,litvfreemobile-hichannel.cdn.hinet.net,🌍 国外媒体
+- DOMAIN-SUFFIX,litv.tv,🌍 国外媒体
+- DOMAIN,d3c7rimkq79yfu.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,d3c7rimkq79yfu.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,linetv.tw,🌍 国外媒体
+- DOMAIN-SUFFIX,profile.line-scdn.net,🌍 国外媒体
+- DOMAIN,d349g9zuie06uo.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,channel5.com,🌍 国外媒体
+- DOMAIN-SUFFIX,my5.tv,🌍 国外媒体
+- DOMAIN-KEYWORD,nowtv100,🌍 国外媒体
+- DOMAIN-KEYWORD,rthklive,🌍 国外媒体
+- DOMAIN,mytvsuperlimited.hb.omtrdc.net,🌍 国外媒体
+- DOMAIN,mytvsuperlimited.sc.omtrdc.net,🌍 国外媒体
+- DOMAIN-SUFFIX,mytvsuper.com,🌍 国外媒体
+- DOMAIN-SUFFIX,tvb.com,🌍 国外媒体
+- DOMAIN-KEYWORD,apiproxy-device-prod-nlb-,🌍 国外媒体
+- DOMAIN-KEYWORD,dualstack.apiproxy-,🌍 国外媒体
+- DOMAIN-KEYWORD,netflixdnstest,🌍 国外媒体
+- DOMAIN,netflix.com.edgesuite.net,🌍 国外媒体
+- DOMAIN-SUFFIX,fast.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflix.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflix.net,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest0.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest1.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest2.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest3.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest4.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest5.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest6.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest7.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest8.com,🌍 国外媒体
+- DOMAIN-SUFFIX,netflixdnstest9.com,🌍 国外媒体
+- DOMAIN-SUFFIX,nflxext.com,🌍 国外媒体
+- DOMAIN-SUFFIX,nflximg.com,🌍 国外媒体
+- DOMAIN-SUFFIX,nflximg.net,🌍 国外媒体
+- DOMAIN-SUFFIX,nflxso.net,🌍 国外媒体
+- DOMAIN-SUFFIX,nflxvideo.net,🌍 国外媒体
+- IP-CIDR,8.41.4.0/24,🌍 国外媒体,no-resolve
+- IP-CIDR,23.246.0.0/18,🌍 国外媒体,no-resolve
+- IP-CIDR,37.77.184.0/21,🌍 国外媒体,no-resolve
+- IP-CIDR,38.72.126.0/24,🌍 国外媒体,no-resolve
+- IP-CIDR,45.57.0.0/17,🌍 国外媒体,no-resolve
+- IP-CIDR,64.120.128.0/17,🌍 国外媒体,no-resolve
+- IP-CIDR,66.197.128.0/17,🌍 国外媒体,no-resolve
+- IP-CIDR,69.53.224.0/19,🌍 国外媒体,no-resolve
+- IP-CIDR,103.87.204.0/22,🌍 国外媒体,no-resolve
+- IP-CIDR,108.175.32.0/20,🌍 国外媒体,no-resolve
+- IP-CIDR,185.2.220.0/22,🌍 国外媒体,no-resolve
+- IP-CIDR,185.9.188.0/22,🌍 国外媒体,no-resolve
+- IP-CIDR,192.173.64.0/18,🌍 国外媒体,no-resolve
+- IP-CIDR,198.38.96.0/19,🌍 国外媒体,no-resolve
+- IP-CIDR,198.45.48.0/20,🌍 国外媒体,no-resolve
+- IP-CIDR,203.75.84.0/24,🌍 国外媒体,no-resolve
+- IP-CIDR,207.45.72.0/22,🌍 国外媒体,no-resolve
+- IP-CIDR,208.75.76.0/22,🌍 国外媒体,no-resolve
+- DOMAIN-SUFFIX,dmc.nico,🌍 国外媒体
+- DOMAIN-SUFFIX,nicovideo.jp,🌍 国外媒体
+- DOMAIN-SUFFIX,nimg.jp,🌍 国外媒体
+- DOMAIN-KEYWORD,nivod,🌍 国外媒体
+- DOMAIN-SUFFIX,biggggg.com,🌍 国外媒体
+- DOMAIN-SUFFIX,mudvod.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,nbys.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,nbys1.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,nbyy.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,newpppp.com,🌍 国外媒体
+- DOMAIN-SUFFIX,nivod.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,nivodi.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,nivodz.com,🌍 国外媒体
+- DOMAIN-SUFFIX,vod360.net,🌍 国外媒体
+- DOMAIN-KEYWORD,olevod,🌍 国外媒体
+- DOMAIN-SUFFIX,haiwaikan.com,🌍 国外媒体
+- DOMAIN-SUFFIX,iole.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,olehd.com,🌍 国外媒体
+- DOMAIN-SUFFIX,olelive.com,🌍 国外媒体
+- DOMAIN-SUFFIX,olevod.com,🌍 国外媒体
+- DOMAIN-SUFFIX,olevod.io,🌍 国外媒体
+- DOMAIN-SUFFIX,olevod.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,olevodtv.com,🌍 国外媒体
+- DOMAIN-KEYWORD,openai,🌍 国外媒体
+- DOMAIN-SUFFIX,auth0.com,🌍 国外媒体
+- DOMAIN-SUFFIX,challenges.cloudflare.com,🌍 国外媒体
+- DOMAIN-SUFFIX,chatgpt.com,🌍 国外媒体
+- DOMAIN-SUFFIX,client-api.arkoselabs.com,🌍 国外媒体
+- DOMAIN-SUFFIX,events.statsigapi.net,🌍 国外媒体
+- DOMAIN-SUFFIX,featuregates.org,🌍 国外媒体
+- DOMAIN-SUFFIX,identrust.com,🌍 国外媒体
+- DOMAIN-SUFFIX,intercom.io,🌍 国外媒体
+- DOMAIN-SUFFIX,intercomcdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,oaistatic.com,🌍 国外媒体
+- DOMAIN-SUFFIX,oaiusercontent.com,🌍 国外媒体
+- DOMAIN-SUFFIX,openai.com,🌍 国外媒体
+- DOMAIN-SUFFIX,openaiapi-site.azureedge.net,🌍 国外媒体
+- DOMAIN-SUFFIX,sentry.io,🌍 国外媒体
+- DOMAIN-SUFFIX,stripe.com,🌍 国外媒体
+- DOMAIN-SUFFIX,pbs.org,🌍 国外媒体
+- DOMAIN-SUFFIX,pandora.com,🌍 国外媒体
+- DOMAIN-SUFFIX,phncdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,phprcdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,pornhub.com,🌍 国外媒体
+- DOMAIN-SUFFIX,pornhubpremium.com,🌍 国外媒体
+- DOMAIN-SUFFIX,qobuz.com,🌍 国外媒体
+- DOMAIN-SUFFIX,p-cdn.us,🌍 国外媒体
+- DOMAIN-SUFFIX,sndcdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,soundcloud.com,🌍 国外媒体
+- DOMAIN-KEYWORD,-spotify-,🌍 国外媒体
+- DOMAIN-KEYWORD,spotify.com,🌍 国外媒体
+- DOMAIN-SUFFIX,pscdn.co,🌍 国外媒体
+- DOMAIN-SUFFIX,scdn.co,🌍 国外媒体
+- DOMAIN-SUFFIX,spoti.fi,🌍 国外媒体
+- DOMAIN-SUFFIX,spotify.com,🌍 国外媒体
+- DOMAIN-SUFFIX,spotifycdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,spotifycdn.net,🌍 国外媒体
+- DOMAIN-SUFFIX,tidal-cms.s3.amazonaws.com,🌍 国外媒体
+- DOMAIN-SUFFIX,tidal.com,🌍 国外媒体
+- DOMAIN-SUFFIX,tidalhifi.com,🌍 国外媒体
+- DOMAIN,hamifans.emome.net,🌍 国外媒体
+- DOMAIN-SUFFIX,skyking.com.tw,🌍 国外媒体
+- DOMAIN-KEYWORD,tiktokcdn,🌍 国外媒体
+- DOMAIN-SUFFIX,byteoversea.com,🌍 国外媒体
+- DOMAIN-SUFFIX,ibytedtos.com,🌍 国外媒体
+- DOMAIN-SUFFIX,ipstatp.com,🌍 国外媒体
+- DOMAIN-SUFFIX,muscdn.com,🌍 国外媒体
+- DOMAIN-SUFFIX,musical.ly,🌍 国外媒体
+- DOMAIN-SUFFIX,tik-tokapi.com,🌍 国外媒体
+- DOMAIN-SUFFIX,tiktok.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokcdn.com,🎵 TikTok
+- DOMAIN-SUFFIX,tiktokv.com,🌍 国外媒体
+- DOMAIN-KEYWORD,ttvnw,🌍 国外媒体
+- DOMAIN-SUFFIX,ext-twitch.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,jtvnw.net,🌍 国外媒体
+- DOMAIN-SUFFIX,ttvnw.net,🌍 国外媒体
+- DOMAIN-SUFFIX,twitch-ext.rootonline.de,🌍 国外媒体
+- DOMAIN-SUFFIX,twitch.tv,🌍 国外媒体
+- DOMAIN-SUFFIX,twitchcdn.net,🌍 国外媒体
+- DOMAIN,api.viu.now.com,🌍 国外媒体
+- DOMAIN,d1k2us671qcoau.cloudfront.net,🌍 国外媒体
+- DOMAIN,d2anahhhmp1ffz.cloudfront.net,🌍 国外媒体
+- DOMAIN,dfp6rglgjqszk.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,cognito-identity.us-east-1.amazonaws.com,🌍 国外媒体
+- DOMAIN-SUFFIX,d1k2us671qcoau.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,d2anahhhmp1ffz.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,dfp6rglgjqszk.cloudfront.net,🌍 国外媒体
+- DOMAIN-SUFFIX,mobileanalytics.us-east-1.amazonaws.com,🌍 国外媒体
+- DOMAIN-SUFFIX,viu.com,🌍 国外媒体
+- DOMAIN-SUFFIX,viu.now.com,🌍 国外媒体
+- DOMAIN-SUFFIX,viu.tv,🌍 国外媒体
+- DOMAIN-KEYWORD,youtube,🌍 国外媒体
+- DOMAIN,youtubei.googleapis.com,🌍 国外媒体
+- DOMAIN,yt3.ggpht.com,🌍 国外媒体
+- DOMAIN-SUFFIX,googlevideo.com,🌍 国外媒体
+- DOMAIN-SUFFIX,gvt2.com,🌍 国外媒体
+- DOMAIN-SUFFIX,withyoutube.com,🌍 国外媒体
+- DOMAIN-SUFFIX,youtu.be,🌍 国外媒体
+- DOMAIN-SUFFIX,youtube-nocookie.com,🌍 国外媒体
+- DOMAIN-SUFFIX,youtube.com,🌍 国外媒体
+- DOMAIN-SUFFIX,youtubeeducation.com,🌍 国外媒体
+- DOMAIN-SUFFIX,youtubegaming.com,🌍 国外媒体
+- DOMAIN-SUFFIX,youtubekids.com,🌍 国外媒体
+- DOMAIN-SUFFIX,yt.be,🌍 国外媒体
+- DOMAIN-SUFFIX,ytimg.com,🌍 国外媒体
+- DOMAIN,music.youtube.com,🌍 国外媒体
+- RULE-SET,rs29,🚀 节点选择
+- RULE-SET,rs30,🎯 ChinaDNS
+- RULE-SET,rs31,🧩 Wechat
+- RULE-SET,rs32,🎯 中国企业 IP
+- DOMAIN-SUFFIX,smtp,🎯 下载服务
+- DOMAIN-KEYWORD,aria2,🎯 下载服务
+- DOMAIN-SUFFIX,smtp,🎯 全球直连
+- DOMAIN-KEYWORD,aria2,🎯 全球直连
+- RULE-SET,rs33,🧩 PotatoChat
+- GEOIP,CN,🎯 全球直连
+- MATCH,🐟 漏网之鱼
